@@ -38,6 +38,14 @@ The app icon carries its own background, so the same file serves on light and da
 | Ink   | #1A1A1A | The logo on light backgrounds; the app icon's background |
 | Paper | #F3EEE2 | The logo on dark backgrounds; the mark in the app icon |
 
+### Typeface
+
+The wordmark "adroit" is set in [Zen Old Mincho](https://github.com/google/fonts/tree/main/ofl/zenoldmincho) Medium, which is under the SIL Open Font License 1.1 and may be used for logo lettering. To redraw the SVGs, pass its file to `scripts/build.py`:
+
+```sh
+nix develop -c python3 scripts/build.py logo path/to/ZenOldMincho-Medium.ttf
+```
+
 ## Rules for display
 
 These rules apply on top of the [Adroit Trademark Policy](TRADEMARKS.md), which says when you may use the logo at all.

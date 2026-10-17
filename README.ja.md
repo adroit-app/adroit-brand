@@ -38,6 +38,14 @@ Adroit の名前とロゴは、オープンソースのライセンスではな�
 | Ink   | #1A1A1A | 明るい背景でのロゴ、アプリアイコンの背景 |
 | Paper | #F3EEE2 | 暗い背景でのロゴ、アプリアイコンの中のマーク |
 
+### 書体
+
+ワードマーク「adroit」の書体は [Zen Old Mincho](https://github.com/google/fonts/tree/main/ofl/zenoldmincho) の Medium である。SIL Open Font License 1.1 で、ロゴの文字として使える。SVG を描き直すときは、その書体のファイルを `scripts/build.py` に渡す。
+
+```sh
+nix develop -c python3 scripts/build.py logo path/to/ZenOldMincho-Medium.ttf
+```
+
 ## 表示するときの決まり
 
 そもそもロゴを使ってよいかは [Adroit 商標ポリシー](TRADEMARKS.ja.md) が決める。使うときは、それに加えて次の決まりに従う。
