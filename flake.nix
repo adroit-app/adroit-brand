@@ -23,6 +23,7 @@
             (pkgs.python3.withPackages (ps: [
               ps.fonttools
               ps.shapely
+              ps.uharfbuzz
             ]))
             # What scripts/png.sh renders and compresses the PNGs with.
             pkgs.librsvg

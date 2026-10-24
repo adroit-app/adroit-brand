@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adroit — マーク比の比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f1;color:#3b3d38;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}main{max-width:1180px;margin:auto;padding:36px 28px 56px}header{max-width:900px;margin-bottom:26px}h1{font-size:27px;line-height:1.4;font-weight:600;margin:0 0 12px}header p{margin:0 0 20px;color:#626861}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}select{font:inherit;background:#fff;color:#3b3d38;border:1px solid #b6bbb7;border-radius:8px;padding:9px 14px;max-width:100%}.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.study{background:#fff;border-radius:18px;overflow:hidden;min-width:0}.description{padding:20px 24px 0}h2{font-size:21px;font-weight:600;margin:0}.description p{font-size:12px;color:#626861;margin:3px 0 0}.horizontal{padding:0 20px;display:flex;justify-content:center}.horizontal img{width:100%;height:auto;aspect-ratio:5/2}.dark{background:#3b3d38}.vertical{display:flex;justify-content:center;padding:12px}.vertical img{width:150px;height:150px}img{display:block;max-width:100%}footer{margin-top:24px;font-size:13px;color:#626861;max-width:900px}select:focus-visible{outline:3px solid #74887a;outline-offset:3px}@media(max-width:680px){main{padding:24px 16px 40px}.studies{grid-template-columns:1fr}.horizontal{padding:0 12px}h1{font-size:23px}}
+</style>
+</head>
+<body><main>
+<header><h1>マーク比を、55%から160%まで。</h1><p>文字の大きさと、見えている形の間隔を固定。マークだけを8段階で変えています。100%が現在の基準です。書体を変えると、全8案がまとめて切り替わります。</p><div class="controls"><label for="family">書体</label><select id="family"><option value="Manrope">Manrope SemiBold</option><option value="Sora">Sora SemiBold</option><option value="Outfit">Outfit SemiBold</option><option value="Nunito">Nunito Bold</option></select></div></header>
+<div class="studies">
+<!-- STUDIES -->
+</div>
+<footer>前の一覧の94〜100%より、差を大きく取っています。各画像の表示倍率も共通なので、マークを大きくしたことで文字まで小さくなることはありません。配色はチャコール・アイボリー。</footer>
+<script>
+const assets = __ASSETS__;
+document.getElementById('family').addEventListener('change',event=>{
+  const family=event.target.value;
+  document.querySelectorAll('img[data-ratio]').forEach(image=>image.src=assets[family][image.dataset.ratio][image.dataset.kind]);
+});
+</script>
+</main></body></html>

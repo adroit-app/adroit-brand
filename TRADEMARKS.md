@@ -24,7 +24,7 @@ This Policy covers the following marks, collectively the "Marks", whether or not
    | ------ | ---------------------------------- |
    | Adroit | workspace for Claude Code sessions |
 
-2. The logos in the `logo/` and `png/` directories of this repository, including the crest (three arrows bound by one band inside a ring), the "adroit" wordmark, and their combinations (the "Logos").
+2. The logos in the `logo/` and `png/` directories of this repository, including the workbench mark (an A-shaped frame and central work surface), the "Adroit" wordmark, and their combinations (the "Logos").
 
 ## Universal considerations for all uses
 
@@ -103,7 +103,7 @@ You may not change the Logos except to scale them proportionally. Do not add dec
 
 ## Using the Word Marks in text
 
-- Write the Word Marks in their exact form: "Adroit", with an initial capital. The lowercase "adroit" belongs to the wordmark logo only.
+- Write the Word Marks in their exact form: "Adroit", with an initial capital.
 - Do not abbreviate, hyphenate or combine them with other words.
 
 ## Reporting misuse and asking for permission

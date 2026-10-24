@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adroit — ロゴの方向性</title>
+<style>
+  :root {color-scheme:light;--canvas:#f2f4f6;--surface:#fff;--ink:#202629;--muted:#606b71;--line:#d9dfe3;--selected:#263c48;}
+  * {box-sizing:border-box;}
+  body {margin:0;background:var(--canvas);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-size:15px;line-height:1.8;}
+  main {max-width:1120px;margin:auto;padding:44px 36px 60px;}
+  header {display:flex;justify-content:space-between;align-items:start;gap:24px;margin-bottom:32px;}
+  h1 {font-size:28px;font-weight:600;line-height:1.4;margin:0 0 10px;letter-spacing:-.04em;}
+  header p {margin:0;color:var(--muted);max-width:48em;}
+  .current {display:flex;gap:12px;align-items:center;flex-shrink:0;color:var(--muted);font-size:12px;}
+  .current img {width:48px;height:48px;}
+  .options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px;}
+  button {font:inherit;color:inherit;cursor:pointer;}
+  .option {position:relative;text-align:left;display:flex;align-items:center;gap:16px;border:2px solid transparent;border-radius:16px;padding:20px;background:var(--surface);}
+  .option[aria-pressed=true] {border-color:var(--selected);}
+  .option img {width:60px;height:60px;}
+  .option strong {display:block;font-weight:600;}
+  .option small {display:block;color:var(--muted);font-size:12px;}
+  .stage {display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:var(--surface);}
+  .mark-field {background:#e3e8eb;min-height:310px;display:grid;place-items:center;padding:48px;}
+  .mark-field img {width:180px;height:180px;}
+  .logo-field {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:40px;}
+  .logo-field img {width:100%;max-width:340px;}
+  .logo-field span {color:var(--muted);font-size:13px;letter-spacing:.1em;}
+  .details {display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:28px 0 36px;}
+  h2 {font-size:21px;font-weight:600;margin:0 0 10px;}
+  .details p {margin:0 0 12px;max-width:40em;}
+  .tradeoff {color:var(--muted);font-size:13px;}
+  .label {font-size:13px;font-weight:600;margin:0 0 16px;}
+  .sizes {display:flex;flex-wrap:wrap;align-items:end;gap:24px;min-height:122px;}
+  figure {margin:0;text-align:center;}
+  figcaption {font-size:12px;color:var(--muted);margin-top:9px;}
+  img {display:block;max-width:100%;}
+  .contexts {display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .desktop {border-radius:20px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:22px;}
+  .day {background:#dde4e7;color:#26363e;}
+  .night {background:#29353c;color:#f0f3f5;}
+  .desktop .label {margin:0;opacity:.75;}
+  .result {display:flex;align-items:center;gap:14px;background:#ffffffaa;border-radius:12px;padding:16px;}
+  .night .result {background:#ffffff12;}
+  .result img {width:40px;height:40px;}
+  .result small {display:block;font-size:12px;opacity:.65;}
+  .dock {display:flex;align-items:end;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px auto 0;padding:12px;border-radius:18px;background:#ffffff66;max-width:100%;}
+  .night .dock {background:#ffffff16;}
+  .dock img,.neighbor {width:52px;height:52px;}
+  .neighbor {border-radius:12px;background:#b0c4cd;color:#324f5c;display:grid;place-items:center;font-size:24px;line-height:1;}
+  .terminal {background:#343e44;color:#f0f3f5;font-size:20px;}
+  .running {position:relative;}
+  .running:after {content:"";width:4px;height:4px;position:absolute;bottom:-7px;left:calc(50% - 2px);border-radius:50%;background:currentColor;}
+  .recommendation {margin-top:32px;color:var(--muted);max-width:62em;font-size:13px;}
+  button:focus-visible {outline:3px solid #48738c;outline-offset:4px;}
+  @media(max-width:760px) {
+    main {padding:28px 20px 44px;}
+    header {flex-direction:column;}
+    .options {gap:10px;}
+    .option {flex-direction:column;padding:14px 8px;text-align:center;gap:10px;}
+    .option img {width:52px;height:52px;}
+    .option small {display:none;}
+    .stage,.details,.contexts {grid-template-columns:1fr;}
+    .mark-field {min-height:240px;padding:30px;}
+    .mark-field img {width:150px;height:150px;}
+    .logo-field {padding:32px;}
+    .details {gap:24px;}
+    .sizes {gap:20px;}
+    h1 {font-size:24px;}
+  }
+  @media(prefers-reduced-motion:no-preference) {.option {transition:border-color .15s;}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Adroit の、次のかたち。</h1><p>複数のエージェントを、一つの作業空間で扱う。<br>名前の A と、作業が集まる場所を起点にした3つの候補。</p></div>
+    <div class="current"><img src="../logo/adroit-icon.svg" alt="採用した作業台のアイコン"><span>採用したロゴ<br>作業台</span></div>
+  </header>
+  <nav class="options" aria-label="ロゴの候補">
+    <button type="button" class="option" data-option="confluence" aria-pressed="true"><img src="../concepts/confluence-icon.svg" alt=""><span><strong>合流する A</strong><small>別々の作業が一つになる</small></span></button>
+    <button type="button" class="option" data-option="workbench" aria-pressed="false"><img src="../concepts/workbench-icon.svg" alt=""><span><strong>作業台</strong><small>エージェントのための場所</small></span></button>
+    <button type="button" class="option" data-option="knot" aria-pressed="false"><img src="../concepts/knot-icon.svg" alt=""><span><strong>結び目</strong><small>仕事をつなぐ手つき</small></span></button>
+  </nav>
+  <div class="stage">
+    <div class="mark-field"><img id="large-icon" src="../concepts/confluence-icon.svg" alt="合流する A のアプリアイコン"></div>
+    <div class="logo-field"><img id="large-logo" src="../concepts/confluence-logo.svg" alt="Adroit のワードマークと合流する A"><span>Agent Workspace</span></div>
+  </div>
+  <div class="details">
+    <section aria-live="polite"><h2 id="concept-name">合流する A</h2><p id="concept-meaning">左右の部材と横棒で A をつくる。別々に進む仕事が、共通の作業面でつながる形。</p><p class="tradeoff" id="concept-tradeoff">名前の覚えやすさを優先する方向。A のモノグラムとしては比較的オーソドックスなので、接合部の形に個性を持たせる余地がある。</p></section>
+    <section><div class="label">アイコンの実寸</div><div class="sizes">
+      <figure><img data-icon src="../concepts/confluence-icon.svg" width="16" height="16" alt="16px"><figcaption>16px</figcaption></figure>
+      <figure><img data-icon src="../concepts/confluence-icon.svg" width="24" height="24" alt="24px"><figcaption>24px</figcaption></figure>
+      <figure><img data-icon src="../concepts/confluence-icon.svg" width="32" height="32" alt="32px"><figcaption>32px</figcaption></figure>
+      <figure><img data-icon src="../concepts/confluence-icon.svg" width="48" height="48" alt="48px"><figcaption>48px</figcaption></figure>
+      <figure><img data-icon src="../concepts/confluence-icon.svg" width="64" height="64" alt="64px"><figcaption>64px</figcaption></figure>
+    </div></section>
+  </div>
+  <div class="contexts">
+    <section class="desktop day" aria-label="明るい背景での利用イメージ"><div class="label">明るい背景</div><div class="result"><img data-icon src="../concepts/confluence-icon.svg" alt="Adroit"><div>Adroit<small>Agent Workspace</small></div></div><div class="dock" aria-label="Dock"><div class="neighbor" aria-hidden="true">⌘</div><div class="running"><img data-icon src="../concepts/confluence-icon.svg" alt="Dock 上の Adroit"></div><div class="neighbor terminal" aria-hidden="true">&gt;_</div></div></section>
+    <section class="desktop night" aria-label="暗い背景での利用イメージ"><div class="label">暗い背景</div><div class="result"><img data-icon src="../concepts/confluence-icon.svg" alt="Adroit"><div>Adroit<small>Agent Workspace</small></div></div><div class="dock" aria-label="Dock"><div class="neighbor" aria-hidden="true">⌘</div><div class="running"><img data-icon src="../concepts/confluence-icon.svg" alt="Dock 上の Adroit"></div><div class="neighbor terminal" aria-hidden="true">&gt;_</div></div></section>
+  </div>
+  <p class="recommendation">「作業空間」という製品の目的を前に出すなら、作業台が有力。A にも、机や開いた入口にも読めるため、名前と用途を一つの形に載せられます。いずれも形の方向性を比べる初案です。</p>
+</main>
+<script>
+  const concepts = {
+    confluence:{name:'合流する A',meaning:'左右の部材と横棒で A をつくる。別々に進む仕事が、共通の作業面でつながる形。',tradeoff:'名前の覚えやすさを優先する方向。A のモノグラムとしては比較的オーソドックスなので、接合部の形に個性を持たせる余地がある。'},
+    workbench:{name:'作業台',meaning:'A の屋根と、開いた作業台。エージェントが働く場所を、ひとつの輪郭にする。',tradeoff:'目的とのつながりが最も強い方向。家や建築の記号にも読めるため、屋根の角度と中央の作業面が調整のポイント。'},
+    knot:{name:'結び目',meaning:'太い帯を折り、A の形に組み合わせる。ばらばらの仕事をつなぎ、形にする手つきを表す。',tradeoff:'Adroit の響きに、器用さや手仕事の印象を重ねる方向。小さくしても輪郭は残る一方、結び目の意味は説明を添えて育てる必要がある。'}
+  };
+  document.querySelectorAll('[data-option]').forEach(button=>button.addEventListener('click',()=>{
+    const id=button.dataset.option, concept=concepts[id];
+    document.querySelectorAll('[data-option]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    document.getElementById('concept-name').textContent=concept.name;
+    document.getElementById('concept-meaning').textContent=concept.meaning;
+    document.getElementById('concept-tradeoff').textContent=concept.tradeoff;
+    const large=document.getElementById('large-icon');large.src=`../concepts/${id}-icon.svg`;large.alt=`${concept.name} のアプリアイコン`;
+    const logo=document.getElementById('large-logo');logo.src=`../concepts/${id}-logo.svg`;logo.alt=`Adroit のワードマークと${concept.name}`;
+    document.querySelectorAll('[data-icon]').forEach(img=>img.src=`../concepts/${id}-icon.svg`);
+  }));
+</script>
+</body>
+</html>
