@@ -10,7 +10,7 @@ from studies import INK, PAPER, Wordmark, geom_to_d, path, svg, workbench
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDIES = [
-    ('manrope-balanced', '均衡', 'Manrope', 600, 52, 10, 0, 1, '現行の調整案。太さとまとまりを優先。'),
+    ('manrope-balanced', '均衡', 'Manrope', 600, 52, 10, 0, 1, '比較の出発点にした調整案。太さとまとまりを優先。'),
     ('manrope-quiet', '静か', 'Manrope', 500, 50, 8, -.005, .94, 'マークも少し小さく。文字の細さを穏やかな比率で受ける。'),
     ('sora-tool', '道具', 'Sora', 500, 48, 10, -.02, 1, '幾何学的な文字。作業用ツールとしての硬質さ。'),
     ('sora-strong', '強さ', 'Sora', 600, 50, 6, -.015, .96, '太く、近く。マークと文字を一つの塊に。'),

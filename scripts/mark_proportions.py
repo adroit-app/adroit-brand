@@ -53,7 +53,7 @@ def main():
         key = str(round(ratio*100))
         data = assets['Manrope'][key]
         cards.append(f'''<section class="study" aria-label="マーク {key}%">
-<div class="description"><h2>{key}%</h2><p>{'現在のマークサイズ' if ratio == 1 else '現在のサイズを基準に拡大・縮小'}</p></div>
+<div class="description"><h2>{key}%</h2><p>{'基準のマークサイズ' if ratio == 1 else '100%のサイズを基準に拡大・縮小'}</p></div>
 <div class="horizontal light"><img data-ratio="{key}" data-kind="horizontal" src="{data['horizontal']}" alt="マーク{key}%の横組み、明るい背景"></div>
 <div class="horizontal dark"><img data-ratio="{key}" data-kind="horizontal-light" src="{data['horizontal-light']}" alt="マーク{key}%の横組み、暗い背景"></div>
 <div class="vertical"><img data-ratio="{key}" data-kind="vertical" src="{data['vertical']}" alt="マーク{key}%の縦組み"></div>

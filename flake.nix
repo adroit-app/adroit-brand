@@ -19,7 +19,7 @@
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = [
-            # What scripts/build.py draws the SVGs with.
+            # What the guide and the tests measure the SVGs with, and the design studies draw with.
             (pkgs.python3.withPackages (ps: [
               ps.fonttools
               ps.shapely
