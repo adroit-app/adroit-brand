@@ -4,6 +4,8 @@ import base64
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from drawing import capital, measure
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -25,13 +27,26 @@ def embed(name, x, y, width, height):
     return f'<g transform="translate({tx:.3f} {ty:.3f}) scale({scale:.5f})">{body}</g>'
 
 
+def construction():
+    """The vertical logo with the edges and the axis its parts are placed by."""
+    source = content('adroit-logo-vertical.svg')
+    width, height, (panes, current, word) = measure(source)
+    top, baseline = capital(word)
+    middle = width/2
+    lines = (f'<rect x="{panes.x0:.2f}" y="{panes.y0:.2f}" width="{current.x1-panes.x0:.2f}" height="{current.y1-panes.y0:.2f}"/>'
+             f'<path d="M{word.x0:.2f} {top:.2f}H{word.x1:.2f}M{word.x0:.2f} {baseline:.2f}H{word.x1:.2f}'
+             f'M{middle:.2f} 4V{height-4:.2f}"/>')
+    return source.replace('<title>Adroit</title>', '<title>Adroit vertical construction</title>').replace('</svg>',
+        f'<g fill="none" stroke="#8a8583" stroke-width=".6" stroke-dasharray="2 2">{lines}</g>\n</svg>')
+
+
 def main():
-    ink, paper = '#3b3d38', '#f1ede2'
+    ink, paper, white = '#1b1014', '#f5f5f2', '#ffffff'
     board = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Adroit identity overview">
 <title>Adroit identity overview</title>
 <rect width="1200" height="760" fill="{paper}"/>
 <rect x="600" width="600" height="280" fill="{ink}"/>
-<rect y="280" width="400" height="480" fill="#e7e3d7"/>
+<rect y="280" width="400" height="480" fill="{white}"/>
 <rect x="400" y="280" width="400" height="480" fill="{ink}"/>
 <g font-family="sans-serif" font-size="14" fill="{ink}"><text x="36" y="42">Horizontal / Light</text><text x="36" y="324">Vertical / Light</text><text x="836" y="324">Application icon</text></g>
 <g font-family="sans-serif" font-size="14" fill="{paper}"><text x="636" y="42">Horizontal / Dark</text><text x="436" y="324">Vertical / Dark</text></g>
@@ -49,10 +64,7 @@ def main():
     docs.mkdir(exist_ok=True)
     (docs/'brand-overview.svg').write_text(board)
 
-    vertical = content('adroit-logo-vertical.svg')
-    guide = vertical.replace('<title>Adroit</title>', '<title>Adroit vertical construction</title>\n'
-        '<rect x=".5" y=".5" width="129" height="129" fill="none" stroke="#93998d" stroke-width=".6" stroke-dasharray="2 2"/>\n'
-        '<path d="M10.4 140H119.6" stroke="#93998d" stroke-width=".6"/>')
+    guide = construction()
     (docs/'vertical-construction.svg').write_text(guide)
     replacements = {
         'HORIZONTAL': content('adroit-logo-horizontal.svg'),

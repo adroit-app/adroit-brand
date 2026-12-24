@@ -42,6 +42,14 @@ for svg in "$root"/logo/adroit-mark.svg "$root"/logo/adroit-mark-light.svg "$roo
   done
 done
 
+# GitHub and others round an avatar themselves, so its ground runs to the edges.
+square="$(mktemp -d)"
+trap 'rm -rf "$square"' EXIT
+perl -pe 's/ rx="[0-9.]+"//' "$root/logo/adroit-icon.svg" >"$square/adroit-icon-square.svg"
+for size in 512 1024; do
+  render "$square/adroit-icon-square.svg" "$size" "$size"
+done
+
 # Preserve each lockup's proportions at the existing export heights.
 for svg in "$root"/logo/adroit-logo-horizontal*.svg; do
   for height in 100 200 400 800; do

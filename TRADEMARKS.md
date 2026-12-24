@@ -24,7 +24,7 @@ This Policy covers the following marks, collectively the "Marks", whether or not
    | ------ | ---------------------------------- |
    | Adroit | workspace for Claude Code sessions |
 
-2. The logos in the `logo/` and `png/` directories of this repository, including the workbench mark (an A-shaped frame and central work surface), the "Adroit" wordmark, and their combinations (the "Logos").
+2. The logos in the `logo/` and `png/` directories of this repository, including the mark (an A cut into panes, one of them in a color of its own), the "Adroit" wordmark, and their combinations (the "Logos").
 
 ## Universal considerations for all uses
 
