@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 from shapely import affinity
 
-from build import INK, PAPER, Wordmark, geom_to_d, path, svg, workbench
+from studies import INK, PAPER, Wordmark, geom_to_d, path, svg, workbench
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDIES = [

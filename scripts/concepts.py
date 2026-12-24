@@ -6,7 +6,7 @@ import sys
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
-from build import Wordmark, geom_to_d, path, svg
+from studies import Wordmark, geom_to_d, path, svg
 
 # Preserve the exploration palette independently of the adopted brand colors.
 INK = "#1a1a1a"

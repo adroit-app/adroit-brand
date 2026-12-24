@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 from shapely import affinity
 
-from build import INK, PAPER, Wordmark, geom_to_d, path, svg, workbench
+from studies import INK, PAPER, Wordmark, geom_to_d, path, svg, workbench
 
 ROOT = Path(__file__).resolve().parent.parent
 RATIOS = [.55, .70, .85, 1, 1.15, 1.30, 1.45, 1.60]
